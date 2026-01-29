@@ -1,0 +1,18 @@
+schema: '2.0'
+stages:
+  main:
+    cmd: python src/main.py
+    deps:
+    - path: data/recent_matches.json
+      hash: md5
+      md5: 918ec096e582958938d04097124e9084
+      size: 195807
+    - path: src/main.py
+      hash: md5
+      md5: 95b05a298018c1e2c1ce0053021630c0
+      size: 358
+    outs:
+    - path: output.json
+      hash: md5
+      md5: 91d8b740ed595e0a222ea392a9c70f5f
+      size: 28
