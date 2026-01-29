@@ -1,14 +1,19 @@
-kimport json
+import json
 
-print("Code version: v2")
+# Load JSON data
+with open("data/recent_matches.json", "r") as f:
+    data = json.load(f)
 
-with open("data/recent_matches.json") as f:
-    matches = json.load(f)
+# Simple real processing
+match_types = len(data.get("typeMatches", []))
 
-with open("data/icc_standings.json") as f:
-    standings = json.load(f)
+# Save output
+output = {
+    "total_match_types": match_types
+}
 
-print("Number of match types:", len(matches.get("typeMatches", [])))
-print("Number of standings entries:", len(standings))
+with open("output.json", "w") as f:
+    json.dump(output, f, indent=2)
 
+print("Processing completed successfully")
 
