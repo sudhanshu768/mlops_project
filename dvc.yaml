@@ -1,0 +1,10 @@
+stages:
+  main-d:
+    cmd: main.py
+  main:
+    cmd: python main.py
+    deps:
+    - data/recent_matches.json
+    - main.py
+    outs:
+    - output.json
